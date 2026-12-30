@@ -163,8 +163,8 @@
     -webkit-font-smoothing: antialiased;
   }
   a { color: var(--accent); }
-  /* 紹介ページ・ツールと同じ幅（最大880px、左右16px）にそろえる */
-  .wrap { max-width: 880px; margin: 0 auto; padding: 0 16px; position: relative; }
+  /* 紹介ページと同じ幅（最大1200px、左右16〜24px）にそろえる */
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 24px); position: relative; }
 
   /* ---------- page background ---------- */
   body::before {
@@ -313,6 +313,11 @@
     }
     .hero-visual img { object-position: 100% 50%; }
   }
+  @media (min-width: 1080px) {
+    .hero { padding: 80px 64px; }
+    .hero > div:first-child { max-width: 500px; }
+    .hero h1 { font-size: 3.25rem; }
+  }
 
   /* ---------- buttons ---------- */
   .btn {
@@ -372,6 +377,8 @@
 
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
   @media (max-width: 380px) { .grid { grid-template-columns: 1fr; } }
+  /* 広い画面でも2列のまま、カードを大きくする（3列目の空きを作らない） */
+  @media (min-width: 1080px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; } }
 
   .card {
     position: relative;
